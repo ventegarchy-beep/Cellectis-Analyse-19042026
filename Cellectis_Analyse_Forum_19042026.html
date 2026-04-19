@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cellectis (ALCLS) — Analyse Boursière 19/04/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  /* HERO */
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(129,140,248,0.09) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(129,140,248,0.10);border:1px solid rgba(129,140,248,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--indigo);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--indigo)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:18px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:24px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .upb{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(52,211,153,0.12);color:var(--green);border:1px solid rgba(52,211,153,0.22)}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* PIPELINE STRIP */
+  .pipe-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .ps-card{border-radius:10px;padding:14px 16px;border:1px solid;text-align:center}
+  .ps-card.g{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.25)}
+  .ps-card.i{background:rgba(129,140,248,0.07);border-color:rgba(129,140,248,0.25)}
+  .ps-card.y{background:rgba(251,191,36,0.07);border-color:rgba(251,191,36,0.25)}
+  .ps-card .pl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .ps-card.g .pl{color:var(--green)}.ps-card.i .pl{color:var(--indigo)}.ps-card.y .pl{color:var(--yellow)}
+  .ps-card .pv{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700}
+  .ps-card.g .pv{color:var(--green)}.ps-card.i .pv{color:var(--indigo)}.ps-card.y .pv{color:var(--yellow)}
+  .ps-card .ps{font-size:11px;margin-top:4px;color:var(--sub)}
+
+  /* SECTIONS */
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  /* ALERTS */
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+  .ai{background:rgba(129,140,248,0.07);border-color:var(--indigo);color:#c7d2fe}.ai strong{color:var(--indigo)}
+
+  /* KPI GRID */
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* ALPHA3 BOX */
+  .alpha3-box{background:var(--surface);border:2px solid rgba(52,211,153,0.4);border-radius:14px;padding:26px;margin-top:14px;position:relative;overflow:hidden}
+  .alpha3-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--indigo))}
+  .alpha3-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .ak{background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.18);border-radius:10px;padding:14px;text-align:center}
+  .akl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .akv{font-family:'JetBrains Mono',monospace;font-size:1.25rem;font-weight:700;color:var(--green)}
+  .aks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* PIPELINE TABLE */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--surface2);color:var(--sub);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid rgba(19,26,48,0.6);color:var(--text);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .dt{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px}
+  .dt td{color:#6872a8;font-size:13.5px}
+
+  /* TIMELINE */
+  .tl{position:relative;padding-left:28px;margin-top:12px}
+  .tl::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border)}
+  .tli{position:relative;margin-bottom:18px}
+  .tli::before{content:'';position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--border);border:2px solid var(--bg)}
+  .tli.done::before{background:var(--green)}
+  .tli.key::before{background:var(--green);box-shadow:0 0 8px rgba(52,211,153,0.5)}
+  .tli.now::before{background:var(--yellow);box-shadow:0 0 10px rgba(251,191,36,0.6)}
+  .tli.next::before{background:var(--indigo)}
+  .tli.crit::before{background:var(--orange);box-shadow:0 0 8px rgba(251,146,60,0.5)}
+  .tld{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .tld.done{color:var(--green)}.tld.key{color:var(--green)}.tld.now{color:var(--yellow)}.tld.next{color:var(--indigo)}.tld.crit{color:var(--orange)}
+  .tldesc{font-size:13.5px;color:#6872a8;line-height:1.55}
+  .tldesc strong{color:var(--text)}
+
+  /* FIBONACCI */
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .fib-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fib-col-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .frow{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .frow:last-child{border-bottom:none}
+  .frow.cours{background:rgba(129,140,248,0.08);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(129,140,248,0.25)}
+  .frow.sup{background:rgba(52,211,153,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(52,211,153,0.18)}
+  .frow.res{background:rgba(56,189,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(56,189,248,0.18)}
+  .flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6872a8;font-weight:600}
+  .frow.cours .flvl{color:var(--indigo);font-weight:700}
+  .frow.sup .flvl{color:var(--green)}
+  .frow.res .flvl{color:var(--blue)}
+  .fbw{background:rgba(255,255,255,0.04);border-radius:4px;height:7px}
+  .fb{height:7px;border-radius:4px;background:rgba(129,140,248,0.2)}
+  .frow.cours .fb{background:var(--indigo)}
+  .frow.sup .fb{background:rgba(52,211,153,0.4)}
+  .frow.res .fb{background:rgba(56,189,248,0.4)}
+  .fp{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--text);text-align:right}
+  .frow.cours .fp{color:var(--indigo);font-size:.95rem}
+  .frow.sup .fp{color:var(--green)}
+  .frow.res .fp{color:var(--blue)}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(129,140,248,0.05);border-radius:8px;border-left:3px solid rgba(129,140,248,0.35);line-height:1.6}
+
+  /* PERSPECTIVES */
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--yellow)}.pmt{color:var(--indigo)}.plt{color:var(--green)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--indigo)}
+
+  /* VERDICT */
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--green))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(129,140,248,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--indigo);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .tg{background:rgba(52,211,153,0.12);color:var(--green)}
+  .ty{background:rgba(251,191,36,0.12);color:var(--yellow)}
+  .ti{background:rgba(129,140,248,0.12);color:var(--indigo)}
+  .tr{background:rgba(248,113,113,0.12);color:var(--red)}
+  .tb{background:rgba(56,189,248,0.12);color:var(--blue)}
+  .tp{background:rgba(192,132,252,0.12);color:var(--purple)}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.alpha3-grid,.pipe-strip{grid-template-columns:repeat(2,1fr)}
+    .pg,.fib-cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">🧬 Biotech/CAR-T · Plateforme édition génome · cema-cel ALPHA3 positif · Servier 340 M$</div>
+  <h1>Cell<span>ectis</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>19/04/2026 09h30</strong> · Dernier tick PRT : 17 avr. 2026 (Fermé — weekend)</p>
+  <p class="tagline">Société de biotechnologie pionnière des CAR-T allogéniques ("off-the-shelf"). Plateforme d'édition de génome. Pipeline : lasme-cel (Phase 2 pivot LAL-B), éti-cel (Phase 1 LNH), cema-cel via Allogene/Servier. Données ALPHA3 positives le 13 avril 2026 → +16% en séance</p>
+  <div class="course-line">
+    <span>3,782 €</span>
+    <span class="upb">▲ +1,45 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">ALCLS · Euronext Growth Paris · Nasdaq CLLS · Cap ~272 M€</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>Dimanche 19 avril 2026 — 09h30 CET · Bourse fermée</strong></span>
+    <span>🏙️ <strong>Paris, France + New York + Raleigh</strong></span>
+    <span>🔬 <strong>ISIN</strong> FR0010425595</span>
+    <span>📆 <strong>Réouverture marché : lundi 20 avril</strong></span>
+    <span>💹 +162% sur 1 an · +35% sur 1 mois · +8,63% depuis 1er janv.</span>
+  </div>
+  <div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:8px;padding:10px 16px;margin-top:12px;font-size:12px;color:#fde68a;">
+    ⚠️ Analyse rédigée <strong>dimanche 19/04</strong> — Bourse fermée. Cours de clôture : <strong>3,782 € (vendredi 17/04)</strong>. Prochain tick : lundi 20 avril à l'ouverture. Les indicateurs techniques (RSI, MACD) sont ceux de la clôture du 17/04 — non pertinents à publier un dimanche, l'analyse se concentre sur les fondamentaux cliniques.
+  </div>
+
+  <div class="pipe-strip">
+    <div class="ps-card g">
+      <div class="pl">✅ ALPHA3 (cema-cel)</div>
+      <div class="pv">58,3% MRD−</div>
+      <div class="ps">Analyse futilité positive 13/04 · Essai continue</div>
+    </div>
+    <div class="ps-card i">
+      <div class="pl">⏳ BALLI-01 (lasme-cel)</div>
+      <div class="pv">Phase 2 pivot</div>
+      <div class="ps">Analyse intermédiaire Q4 2026 · BLA 2028</div>
+    </div>
+    <div class="ps-card y">
+      <div class="pl">📅 Résultats Q1 2026</div>
+      <div class="pv">30 avril</div>
+      <div class="ps">Dans 11 jours · Tréso + activité</div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:16px">⚠️ NPC — Analyse personnelle réalisée à titre informatif uniquement. Pas un conseil en investissement. Biotech clinique → risque élevé. DYOR avant toute décision. Cours différés ProRealTime.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes</div>
+
+  <div class="alert ag">
+    <span class="ico">🧬</span>
+    <div><strong>ALPHA3 (cema-cel) — Analyse intermédiaire de futilité POSITIVE le 13/04/2026 · 58,3% MRD négatif</strong>
+    L'analyse de futilité de l'essai pivot ALPHA3 (Allogene/Servier/Cellectis) évaluant cema-cel en consolidation de 1ère ligne pour le lymphome diffus à grandes cellules B (LBCL) a montré que <strong>58,3% des patients avaient atteint la négativité MRD à J45</strong>. Ce résultat, déclenché par la coupure de données du 24ème patient, est positif — l'essai continue son recrutement. Cellectis a mis en avant ces données comme "confirmant la solidité de la plateforme CAR-T allogénique". Réaction marché le 13/04 : +16% en séance puis prises de bénéfices −5,68% le lendemain.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">💰</span>
+    <div><strong>Cellectis éligible à 340 M$ de milestones + royalties double-digit via accord Servier pour cema-cel</strong>
+    Dans le cadre de l'accord Servier (licence de développement et commercialisation pour les programmes CD19 incluant cema-cel), Cellectis est éligible à percevoir jusqu'à <strong>340 M$</strong> en paiements d'étapes liés au développement et aux ventes, ainsi que des royalties à deux chiffres sur les ventes nettes des produits CD19 sous licence. Ces paiements conditionnels représentent un upside financier considérable par rapport à la capitalisation actuelle (~272 M€).</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🩺</span>
+    <div><strong>BALLI-01 (lasme-cel) Phase 2 pivot — Phase 1 : 83% ORR à RP2D · 100% ORR dans population cible · BLA 2028</strong>
+    L'essai pivot BALLI-01 est en cours dans la leucémie lymphoblastique aiguë à cellules B (LAL-B) en rechute ou réfractaire. Les données de phase 1 sont parmi les meilleures du secteur CAR-T allogénique : <strong>83% d'ORR à la dose recommandée phase 2 (RP2D)</strong> et <strong>100% d'ORR dans la population cible de la phase 2</strong> (n=9), avec ~80% de patients MRD négatif. L'analyse intermédiaire phase 2 (n=40) est attendue au <strong>Q4 2026</strong>. BLA prévu en 2028 si résultats confirmés.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🔬</span>
+    <div><strong>Éti-cel (NATHALI-01) Phase 1 LNH — ORR 88%, CR 63% · Données complètes Phase 1 Q4 2026</strong>
+    Éti-cel (double CAR-T) dans le lymphome non-hodgkinien en rechute ou réfractaire montre des résultats préliminaires très encourageants au niveau de dose actuel (n=8) : <strong>88% d'ORR et 63% de réponse complète</strong>. 93% des patients avaient déjà reçu un CAR-T autologue anti-CD19 auparavant — ce qui est exceptionnel. Les données complètes de phase 1, incluant la cohorte IL-2, sont attendues au <strong>Q4 2026</strong>.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">💵</span>
+    <div><strong>Trésorerie 211 M$ au 31/12/2025 · Runway jusqu'au S2 2027 · Revenue FY2025 : 79,6 M$</strong>
+    Cellectis disposait de 211 M$ de trésorerie et équivalents au 31 décembre 2025, permettant de financer les opérations jusqu'au second semestre 2027. Le chiffre d'affaires FY2025 est de 79,6 M$ (en grande partie issu des accords de licence). Cette solide position de cash supprime le risque de dilution immédiate et couvre largement les prochains catalyseurs cliniques.</div>
+  </div>
+
+  <div class="alert ab">
+    <span class="ico">📅</span>
+    <div><strong>Résultats Q1 2026 le 30 avril — Dans 11 jours — Trésorerie + avancée pipeline</strong>
+    Prochain rapport financier officiel : le <strong>30 avril 2026</strong> (dans 11 jours). Permettra de connaître la trésorerie au 31/03/2026 et l'état d'avancement des essais. Catalyseur à court terme important.</div>
+  </div>
+
+  <div class="alert aw">
+    <span class="ico">⚖️</span>
+    <div><strong>Arbitrage avec Servier en cours — Risque judiciaire résiduel · Direction confiante</strong>
+    Un arbitrage entre Cellectis et Servier est en cours. La direction se dit "confiante quant à une issue favorable" mais ce risque judiciaire est un facteur d'incertitude résiduel sur le dossier. Les termes exacts de la dispute ne sont pas publics.</div>
+  </div>
+
+  <div class="alert ar">
+    <span class="ico">🔬</span>
+    <div><strong>Biotech clinique sans revenus commerciaux — Risque standard élevé de dilution future</strong>
+    Cellectis ne génère pas encore de revenus commerciaux (revenus FY2025 de 79,6 M$ essentiellement issus des licences). Le BPA est de −0,67 € par action. Malgré la trésorerie confortable jusqu'au S2 2027, la commercialisation est encore lointaine (BLA 2028 au mieux). Risques : échec clinique, problème réglementaire, dilution à horizon 2027-2028.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — Sources Vérifiées 19/04/2026</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours (clôt. 17/04)</div><div class="kv">3,782 €</div><div class="kd ku">▲ +1,45%</div><div class="ks">⚠️ Bourse fermée dim.</div></div>
+    <div class="kpi"><div class="kl">Réouverture</div><div class="kv">Lun. 20/04</div><div class="kd kn">Prochain tick</div><div class="ks">Euronext Growth</div></div>
+    <div class="kpi"><div class="kl">Fib LT 61,8%</div><div class="kv">3,326 €</div><div class="kd ku">✅ Cours au-dessus</div><div class="ks">Golden Ratio LT franchi</div></div>
+    <div class="kpi"><div class="kl">Fib CT 23,6%</div><div class="kv">3,622 €</div><div class="kd ku">✅ Cours au-dessus</div><div class="ks">Support CT</div></div>
+    <div class="kpi"><div class="kl">Fib CT 38,2%</div><div class="kv">4,18 €</div><div class="kd ki">→ Résistance CT</div><div class="ks">Prochaine cible</div></div>
+    <div class="kpi"><div class="kl">ALPHA3 MRD−</div><div class="kv">58,3%</div><div class="kd ku">✅ Positif 13/04</div><div class="ks">J45 · n=24</div></div>
+    <div class="kpi"><div class="kl">Milestones Servier</div><div class="kv">340 M$</div><div class="kd ku">Upside potentiel</div><div class="ks">+ royalties double-digit</div></div>
+    <div class="kpi"><div class="kl">Trésorerie</div><div class="kv">211 M$</div><div class="kd ku">Runway S2 2027</div><div class="ks">31/12/2025</div></div>
+    <div class="kpi"><div class="kl">Résultats Q1</div><div class="kv">30 avr.</div><div class="kd kw">Dans 11 jours</div><div class="ks">Tréso + activité</div></div>
+    <div class="kpi"><div class="kl">Obj. consensus</div><div class="kv">6,20 €</div><div class="kd ku">+64% upside</div><div class="ks">TradingView · max 8,66 €</div></div>
+    <div class="kpi"><div class="kl">BLA lasme-cel</div><div class="kv">2028</div><div class="kd ki">LAL-B · si BALLI-01 ✓</div><div class="ks">Analyse int. Q4 2026</div></div>
+    <div class="kpi"><div class="kl">+1 an performance</div><div class="kv">+162%</div><div class="kd ku">▲ Fort rebond</div><div class="ks">Boursorama</div></div>
+  </div>
+</section>
+
+<!-- ALPHA3 DATA -->
+<section>
+  <div class="stitle">Analyse Intermédiaire ALPHA3 — Cema-cel — 13/04/2026</div>
+  <div class="alpha3-box">
+    <h3 style="color:var(--green);font-size:1.1rem;margin-bottom:6px">✅ Essai Pivot ALPHA3 — Allogene/Servier/Cellectis · Analyse de Futilité Positive · LBCL Consolidation 1ère ligne</h3>
+    <p style="color:#a7f3d0;font-size:13.5px;margin-bottom:4px">Essai randomisé de phase pivot évaluant cema-cel (CAR-T CD19 allogénique) en traitement de consolidation de 1ère ligne pour le lymphome diffus à grandes cellules B (LBCL). Résultat de l'analyse de futilité déclenché à 24 patients ayant complété l'évaluation MRD à J45.</p>
+    <div class="alpha3-grid">
+      <div class="ak">
+        <div class="akl">MRD négatif J45</div>
+        <div class="akv">58,3%</div>
+        <div class="aks">24 patients évalués</div>
+      </div>
+      <div class="ak">
+        <div class="akl">Analyse EFS int.</div>
+        <div class="akv">Mi-2027</div>
+        <div class="aks">Intermédiaire</div>
+      </div>
+      <div class="ak">
+        <div class="akl">Analyse EFS princ.</div>
+        <div class="akv">Mi-2028</div>
+        <div class="aks">→ BLA si positif</div>
+      </div>
+      <div class="ak">
+        <div class="akl">Recrutement complet</div>
+        <div class="akv">Fin 2027</div>
+        <div class="aks">Allogene</div>
+      </div>
+    </div>
+    <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18);border-radius:8px;padding:14px 16px;font-size:13.5px;color:#a7f3d0;line-height:1.65">
+      <strong style="color:var(--green)">Impact pour Cellectis :</strong> Ce résultat positif ne garantit pas l'approbation finale mais montre que cema-cel est biologiquement actif et que l'essai n'est pas futile — il se poursuit. La négativité MRD (maladie résiduelle minimale négative) à J45 est un indicateur précoce fort de réponse en hématologie. Si les analyses EFS mi-2027 et mi-2028 confirment ce signal, Allogene pourra déposer un BLA. Cellectis percevra dans ce cas une partie des 340 M$ de milestones.
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section>
+  <div class="stitle">Pipeline Clinique Complet — Cellectis 2026</div>
+  <div class="dt">
+    <table>
+      <thead><tr><th>Programme</th><th>Indication</th><th>Phase</th><th>Données attendues</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--heading)">Lasme-cel</strong><br><span style="font-size:11px;color:var(--sub)">BALLI-01</span></td>
+          <td>LAL-B r/r</td>
+          <td><span class="tag ti">Phase 2 pivot</span></td>
+          <td>Analyse int. n=40 · <strong style="color:var(--yellow)">Q4 2026</strong></td>
+          <td><span class="tag tg">En recrutement</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">Éti-cel</strong><br><span style="font-size:11px;color:var(--sub)">NATHALI-01</span></td>
+          <td>LNH r/r (double CAR-T)</td>
+          <td><span class="tag tb">Phase 1</span></td>
+          <td>Données complètes Ph1 · <strong style="color:var(--yellow)">Q4 2026</strong></td>
+          <td><span class="tag tg">En cours · cohorte IL-2</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">Cema-cel</strong><br><span style="font-size:11px;color:var(--sub)">ALPHA3 (Allogene)</span></td>
+          <td>LBCL consolidation 1ère ligne</td>
+          <td><span class="tag ti">Pivot (Allogene)</span></td>
+          <td>EFS int. <strong style="color:var(--yellow)">mi-2027</strong> · EFS princ. mi-2028</td>
+          <td><span class="tag tg">Continue · MRD+ 58,3%</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">UCART22</strong><br><span style="font-size:11px;color:var(--sub)">AstraZeneca</span></td>
+          <td>LAL-B CD22+</td>
+          <td><span class="tag tb">Phase 1</span></td>
+          <td>Activités en cours</td>
+          <td><span class="tag ty">Collaboration AZ</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">cssDNA</strong><br><span style="font-size:11px;color:var(--sub)">Nature Comms 2025</span></td>
+          <td>Thérapie génique non-virale (HSPCs)</td>
+          <td><span class="tag tp">Préclinique</span></td>
+          <td>Publication Nature Comms nov. 2025</td>
+          <td><span class="tag ti">Recherche · Prometteur</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CHRONOLOGIE -->
+<section>
+  <div class="stitle">Chronologie des Événements Clés</div>
+  <div class="tl">
+
+    <div class="tli done">
+      <div class="tld done">✓ Oct. 2025 — Lancement essai pivot BALLI-01 (Phase 2 · lasme-cel · LAL-B)</div>
+      <div class="tldesc">Lancement de l'essai clinique pivot de phase 2 BALLI-01. Première analyse intermédiaire prévue au Q4 2026 (n=40). S'appuie sur des données de phase 1 excellentes : 83% ORR à RP2D, 100% dans la population cible.</div>
+    </div>
+
+    <div class="tli done">
+      <div class="tld done">✓ Déc. 2025 — ASH 2025 · Données préliminaires éti-cel (NATHALI-01) · ORR 88%, CR 63%</div>
+      <div class="tldesc">Présentation lors du congrès annuel de l'American Society of Hematology. Données préliminaires éti-cel (double CAR-T CD19/CD22) dans le LNH r/r très encourageantes. 93% des patients avaient déjà reçu un CAR-T autologue anti-CD19 — efficacité post-CAR-T autologue démontrée.</div>
+    </div>
+
+    <div class="tli done">
+      <div class="tld done">✓ 8 Janv. 2026 — Stratégie 2026 · Deux priorités : BALLI-01 + NATHALI-01 données complètes Q4</div>
+      <div class="tldesc">Cellectis communique ses priorités stratégiques 2026. Confirmation des deux jalons cliniques majeurs du Q4 2026. Le DG André Choulika souligne : "2025 a marqué un tournant stratégique".</div>
+    </div>
+
+    <div class="tli done">
+      <div class="tld done">✓ 19 Mars 2026 — Résultats FY2025 · Tréso 211 M$ · Revenue 79,6 M$ · Runway S2 2027</div>
+      <div class="tldesc">Publication des résultats annuels 2025. Trésorerie solide à 211 M$, financement garanti jusqu'au S2 2027. BLA lasme-cel dans la LAL-B prévu pour 2028. Note positive sur l'avancement de la collaboration AstraZeneca.</div>
+    </div>
+
+    <div class="tli key">
+      <div class="tld key">★ 13 Avr. 2026 — ALPHA3 (cema-cel) : analyse de futilité POSITIVE · 58,3% MRD− · +16% en séance</div>
+      <div class="tldesc"><strong>Événement clinique positif :</strong> L'analyse intermédiaire de futilité de l'essai pivot ALPHA3 (Allogene) montre 58,3% de patients MRD négatif à J45. L'essai n'est pas futile et continue. Essai ALPHA3 : LBCL consolidation 1ère ligne. Cellectis éligible à 340 M$ milestones via accord Servier si BLA positif.</div>
+    </div>
+
+    <div class="tli now">
+      <div class="tld now">▶ AUJOURD'HUI — 19 avril 2026, 09h30 — 3,782 €</div>
+      <div class="tldesc">Marché fermé (dimanche) → <strong>réouverture lundi 20 avril</strong>. Pas de férié le 20/04 (le Lundi de Pâques 2026 était le 6 avril). Cours de clôture vendredi 17/04 : <strong>3,782 €</strong> (+1,45%). Analyse rédigée dimanche pour publication forum. La structure technique est haussière : cours au-dessus du Golden Ratio LT (3,326 €) et du 23,61% Fib CT (3,622 €). Consolidation saine après le pic du 13 avril (+16%).</div>
+    </div>
+
+    <div class="tli crit">
+      <div class="tld crit">⚡ 30 Avr. 2026 — Résultats Q1 2026 · Trésorerie · Avancée BALLI-01 · Dans 11 jours</div>
+      <div class="tldesc"><strong>Prochain catalyseur fondamental.</strong> Publication des résultats financiers du Q1 2026. Permettra de connaître la trésorerie au 31/03/2026, l'état du recrutement de BALLI-01 et les nouvelles sur la collaboration AstraZeneca.</div>
+    </div>
+
+    <div class="tli next">
+      <div class="tld next">→ Mi-2027 — ALPHA3 : Analyse EFS intermédiaire</div>
+      <div class="tldesc">Si positive → catalyseur pour le BLA d'Allogene · paiement milestone possible pour Cellectis.</div>
+    </div>
+
+    <div class="tli next">
+      <div class="tld next">→ Q4 2026 — BALLI-01 : Analyse intermédiaire Phase 2 (n=40) + Éti-cel : données complètes Phase 1</div>
+      <div class="tldesc"><strong>Double catalyseur clinique Q4 2026</strong> : les deux essais propres à Cellectis publient leurs données. Le Q4 2026 sera le trimestre le plus important de l'histoire clinique récente de Cellectis.</div>
+    </div>
+
+    <div class="tli next">
+      <div class="tld next">→ 2028 — BLA lasme-cel (si BALLI-01 Phase 2 concluant)</div>
+      <div class="tldesc">Trajectoire réglementaire claire pour la première thérapie CAR-T allogénique dans la LAL-B en rechute ou réfractaire — besoin médical non satisfait considérable.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+<section>
+  <div class="stitle">Analyse Technique — Double Fibonacci (1S · PRT)</div>
+  <div class="fw">
+    <h3>Situation au 19/04 : Cours au-dessus des deux Golden Ratios — Structure haussière confirmée</h3>
+    <p>Cours de clôture vendredi 17/04 : 3,782 €, au-dessus du 61,8% Fib LT (3,326 €) et au-dessus du 23,61% Fib CT (3,622 €). Bourse fermée dimanche — analyse des niveaux clés pour préparer la réouverture lundi 20/04.</p>
+
+    <div class="fib-cols">
+      <div>
+        <div class="fib-col-title">🔷 Fib LT (0,879 € → ~6,5 €)</div>
+        <div class="frow res"><div class="flvl">100% — ATH récent</div><div class="fbw"><div class="fb" style="width:100%"></div></div><div class="fp">~6,50 €</div></div>
+        <div class="frow res"><div class="flvl">61,8% — Golden Ratio</div><div class="fbw"><div class="fb" style="width:61.8%"></div></div><div class="fp">3,326 € ← franchi ✅</div></div>
+        <div class="frow cours"><div class="flvl">↑ Cours actuel</div><div class="fbw"><div class="fb" style="width:53%"></div></div><div class="fp">3,782 € ←</div></div>
+        <div class="frow sup"><div class="flvl">50%</div><div class="fbw"><div class="fb" style="width:50%"></div></div><div class="fp">2,859 €</div></div>
+        <div class="frow"><div class="flvl">38,2%</div><div class="fbw"><div class="fb" style="width:38.2%"></div></div><div class="fp">2,392 €</div></div>
+        <div class="frow"><div class="flvl">23,6%</div><div class="fbw"><div class="fb" style="width:23.6%"></div></div><div class="fp">1,814 €</div></div>
+        <div class="frow"><div class="flvl">0% — Plancher</div><div class="fbw"><div class="fb" style="width:2%"></div></div><div class="fp">0,879 €</div></div>
+        <div class="fnote" style="font-size:12px;margin-top:8px">
+          Cours <strong style="color:var(--green)">au-dessus du Golden Ratio LT (3,326 €)</strong> ← structure haussière LT confirmée. Objectif LT : retour vers 100% (6,50 €).
+        </div>
+      </div>
+
+      <div>
+        <div class="fib-col-title">🔶 Fib CT (2,72 € → top ~6,5 €)</div>
+        <div class="frow res"><div class="flvl">61,8% — Golden CT</div><div class="fbw"><div class="fb" style="width:61.8%"></div></div><div class="fp">5,081 € ← cible MT</div></div>
+        <div class="frow res"><div class="flvl">50%</div><div class="fbw"><div class="fb" style="width:50%"></div></div><div class="fp">4,63 € ← résistance</div></div>
+        <div class="frow res"><div class="flvl">38,2% — Cible CT</div><div class="fbw"><div class="fb" style="width:38.2%"></div></div><div class="fp">4,18 € ← prochain niveau</div></div>
+        <div class="frow cours"><div class="flvl">↑ Cours actuel</div><div class="fbw"><div class="fb" style="width:28%"></div></div><div class="fp">3,782 € ←</div></div>
+        <div class="frow sup"><div class="flvl">23,61% — Support CT</div><div class="fbw"><div class="fb" style="width:23.6%;background:var(--green)"></div></div><div class="fp">3,622 € ← support</div></div>
+        <div class="frow"><div class="flvl">0% — Base CT</div><div class="fbw"><div class="fb" style="width:2%"></div></div><div class="fp">2,72 €</div></div>
+        <div class="fnote" style="font-size:12px;margin-top:8px">
+          Cours entre 23,61% (3,622 €) et 38,2% (4,18 €). <strong style="color:var(--green)">Support CT : 3,622 €</strong>. <strong style="color:var(--blue)">Objectif CT : 4,18 €</strong>. Cible MT : 5,08 € (61,8%).
+        </div>
+      </div>
+    </div>
+
+    <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13px;color:#fde68a;line-height:1.6">
+      <strong style="color:var(--yellow)">📊 Résumé niveaux clés :</strong><br>
+      <strong style="color:var(--green)">Supports</strong> : 3,622 € (23,61% Fib CT) · 3,326 € (61,8% Fib LT = Golden Ratio) · 2,987 € (horizontal PRT)<br>
+      <strong style="color:var(--blue)">Résistances / Cibles</strong> : 4,18 € (38,2% Fib CT) · 4,345 € (horizontal PRT) · 4,63 € (50% Fib CT) · 5,081 € (61,8% Fib CT = Golden Ratio CT)
+    </div>
+  </div>
+</section>
+
+<!-- CONSENSUS -->
+<section>
+  <div class="stitle">Couverture Analystes — Au 19/04/2026</div>
+
+  <div style="background:rgba(129,140,248,0.06);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:18px 20px">
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:var(--indigo);flex-shrink:0">6,20 €</div>
+      <div style="font-size:13.5px;color:#6872a8">
+        <strong style="color:var(--heading);display:block;margin-bottom:3px">Objectif moyen consensus · TradingView · Achat Fort</strong>
+        Fourchette : 3,43 € (min) — 8,66 € (max). +64% d'upside vs cours actuel 3,782 €. Les analystes suivant le dossier (Barclays, Bryan Garnier, Citizens Bank, Clear Street, Goldman Sachs, Jefferies côté Nasdaq) maintiennent un biais positif. Note : certains objectifs ont été établis avant les données ALPHA3 du 13 avril — des révisions à la hausse sont possibles.
+      </div>
+    </div>
+  </div>
+
+  <div style="background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.18);border-radius:10px;padding:14px 18px;margin-top:12px;font-size:13px;color:#bae6fd;line-height:1.65">
+    📊 Les analystes couvrant le dossier côté Nasdaq (CLLS) incluent : Barclays (Etzer Darout), Bryan Garnier (Oscar Haffen-Lamm), Citizens Bank (Silvan Tuerkcan), Clear Street (Bill Maughan), Goldman Sachs (Salveen Richter), Jefferies (Amin Makarem). La couverture double-cotation Euronext/Nasdaq assure une visibilité institutionnelle internationale.
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">Horizon 1–3 semaines</div>
+      <ul>
+        <li>RSI 58,67 : marge de progression</li>
+        <li>Support CT : 3,622 € (23,61% Fib)</li>
+        <li>Résistance CT : 4,18 € (38,2% Fib)</li>
+        <li>⚡ 30 avril : résultats Q1 2026</li>
+        <li>Consolidation post-pic 13 avril normale</li>
+        <li>Liquidité limitée Euronext Growth</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">Horizon 2–9 mois</div>
+      <ul>
+        <li>⚡ Q4 2026 : double catalyseur clinique</li>
+        <li>BALLI-01 analyse int. n=40 (lasme-cel)</li>
+        <li>NATHALI-01 données complètes Ph1</li>
+        <li>ALPHA3 : recrutement continue · EFS mi-2027</li>
+        <li>Cible MT : 4,63-5,08 € (50-61,8% Fib CT)</li>
+        <li>Révisions analystes post-données cliniques</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">Horizon 1–3 ans</div>
+      <ul>
+        <li>BLA lasme-cel LAL-B prévu 2028</li>
+        <li>ALPHA3 : BLA possible si EFS pos. 2028</li>
+        <li>340 M$ milestones + royalties Servier</li>
+        <li>Objectif max analystes : 8,66 €</li>
+        <li>Retour vers 6,50 € (100% Fib LT)</li>
+        <li>⚠️ Risque : échec Ph2 BALLI-01 = choc −50%+</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">7</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Pipeline clinique parmi les meilleurs en CAR-T allogénique · Données ALPHA3 positives · Trésorerie solide jusqu'au S2 2027 · Risque biotech standard à assumer</strong>
+        Le Q4 2026 sera le vrai test — les deux analyses cliniques majeures définissent la thèse.
+      </div>
+    </div>
+
+    <h3>La thèse CAR-T allogénique de Cellectis est l'une des plus avancées en Europe :</h3>
+    <p>Cellectis est l'un des pionniers mondiaux des CAR-T allogéniques — la capacité de produire des cellules CAR-T à partir de donneurs sains, modifiées pour traiter n'importe quel patient, sans la production personnalisée longue et coûteuse des CAR-T autologues. Les données cliniques accumulées sont remarquables : lasme-cel affiche 83% d'ORR à la dose RP2D et 100% d'ORR dans la population cible de la phase 2 dans la LAL-B — une indication où les patients en rechute réfractaire n'ont pratiquement pas d'options. Éti-cel montre 88% d'ORR dans le LNH chez des patients qui avaient déjà échoué un CAR-T autologue anti-CD19. Les données ALPHA3 du 13 avril 2026 (58,3% MRD négatif à J45) confirment que cema-cel est cliniquement actif. La trésorerie de 211 M$ couvre toutes les opérations jusqu'au S2 2027 — le risque de dilution immédiate est faible.</p>
+
+    <h3 style="margin-top:14px">Les risques et nuances :</h3>
+    <p>L'histoire des CAR-T allogéniques est jalonnée d'essais qui ont bien démarré en phase 1 mais ont déçu en phase 2. L'analyse intermédiaire de BALLI-01 au Q4 2026 est LE test décisif. Un résultat décevant ferait chuter le titre de manière brutale (−50% ou plus). L'arbitrage en cours avec Servier est un nuage résiduel. La double cotation Euronext Growth/Nasdaq génère parfois des mouvements de cours extrêmes liés aux différences de liquidité entre les deux marchés. Le BPA reste fortement négatif (−0,67 €) et la rentabilité est encore lointaine (post-BLA 2028 au mieux).</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs</span>
+      <span class="cline">SUPPORTS : 3,622 € (23,61% Fib CT) · 3,326 € (61,8% Fib LT = Golden Ratio)</span>
+      <span class="cline">RÉSISTANCES : 4,18 € (38,2% Fib CT · cible CT) · 4,345 € (horizontal PRT) · 4,63 € (50% Fib CT) · 5,08 € (Golden Ratio CT)</span>
+      <span style="color:#fde68a">
+        ⚡ <strong style="color:var(--yellow)">Catalyseur #1 — 30 avril 2026</strong> : Résultats Q1 · Trésorerie au 31/03 · Avancement BALLI-01<br>
+        ⚡ <strong style="color:var(--yellow)">Catalyseur #2 — Q4 2026 (MAJEUR)</strong> : BALLI-01 analyse int. n=40 + Éti-cel données complètes Ph1<br>
+        ⚡ <strong style="color:var(--yellow)">Catalyseur #3 — Mi-2027</strong> : ALPHA3 analyse EFS intermédiaire (paiement milestone possible)<br>
+        🎯 Objectif CT : 4,18 € (+11%) · Objectif MT : 5,08 € (+34%) · Objectif LT consensus : 6,20 € (+64%)<br>
+        🔴 Risque principal : échec BALLI-01 Q4 2026 → retour vers 2 € ou en dessous<br>
+        ⚠️ Biotech clinique = sizing adapté. Le Q4 2026 définira le dossier.
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S ALCLS (dernier tick 17/04/2026, Fermé) · Page Boursorama ALCLS · Analyse intermédiaire futilité ALPHA3 (cema-cel LBCL) : 58,3% MRD négatif à J45, essai continue (globenewswire.com / stocktitan.net, 13/04/2026) · Cellectis éligible à 340 M$ milestones + royalties double-digit via accord Servier pour cema-cel CD19 (ibid.) · Analyse EFS intermédiaire ALPHA3 mi-2027, principale mi-2028, recrutement complet fin 2027 (ibid.) · BALLI-01 Phase 2 pivot lancé oct. 2025 · Analyse int. Q4 2026 (n=40) · Phase 1 : ORR 83% RP2D, 100% population cible, MRD− ~80% (cellectis.com / globenewswire.com, 8/01/2026 + 19/03/2026) · BLA lasme-cel LAL-B prévu 2028 (ibid.) · NATHALI-01 éti-cel LNH Ph1 : ORR 88%, CR 63% (n=8), 93% post-CAR-T autologue (ibid. + ASH déc. 2025) · Données complètes Ph1 Q4 2026 · Résultats FY2025 : CA 79,6 M$, tréso 211 M$ au 31/12/2025, runway S2 2027 (cellectis.com, 19/03/2026) · Prochain rapport résultats : 30/04/2026 (investing.com) · Consortium analystes NASDAQ : Barclays, Bryan Garnier, Citizens Bank, Clear Street, Goldman Sachs, Jefferies (cellectis.com/investors) · Objectif consensus : 6,20 € (moy.) · max 8,66 € · min 3,43 € (TradingView) · Arbitrage Servier en cours · Cap ~272 M€ · +162% sur 1 an · +35% sur 1 mois
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">19 avril 2026 à 09h30</strong> · NPC — Pas un conseil en investissement · DYOR · Biotech clinique = risque de perte totale si échec phase 2 · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
